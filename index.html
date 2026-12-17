@@ -46,6 +46,8 @@ label.tg{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute
 .meta{font-size:13px;color:var(--mute)}
 .badges{display:flex;gap:6px;flex-wrap:wrap}
 .b{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--burg);font-weight:600}
+.logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}.logo.has{width:56px;height:56px;background:none;box-shadow:none}
+.st{font-size:13px;color:var(--mute);margin-top:auto}.st.low{color:var(--burg);font-weight:600}.st+.pr{margin-top:0}
 .pr{font:700 18px Fraunces,Georgia,serif;margin-top:auto;padding-top:4px}
 .buy{display:block;text-align:center;padding:10px;border-radius:8px;background:var(--burg);color:var(--onburg);text-decoration:none;font-weight:600}
 .buy:hover{background:var(--burg2)}
@@ -56,7 +58,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mute);font
 </style>
 </head>
 <body>
-<header><div class="bar"><div class="logo" aria-hidden="true">TD</div><div><h1>TidyDex TCG</h1><div class="tag">Cleaning your collection, one card at a time!</div></div></div></header>
+<header><div class="bar"><div class="logo" aria-hidden="true"><span>TD</span><img src="logo.png" alt="" onload="this.parentNode.classList.add('has');this.previousElementSibling.remove()" onerror="this.remove()"></div><div><h1>TidyDex TCG</h1><div class="tag">Cleaning your collection, one card at a time!</div></div></div></header>
 <main>
 <p class="lead">Pick a card, then buy it on TikTok Shop</p>
 <p class="sub">Browse what’s in stock. Each button opens that item’s TikTok Shop listing, where you check out.</p>
@@ -73,8 +75,8 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mute);font
 <footer>Prices in RM. Stock is updated regularly, so a listing may sell out before you open it. Sample items shown here: replace them with your own sheet.</footer>
 <script>
 // Set SHEET_CSV_URL to your published Google Sheet CSV once the page is hosted (GitHub Pages, Cloudflare Pages, Netlify).
-// Columns: name,set,number,rarity,language,artist,price,status,image,tiktok_url   (status: available or sold; image: a file name from the images folder, or a full https link)
-const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSpNyWI67eAN9f1hVlX9lVQDsQpBtqKzfEtcFbRjdOrEywlB3dofheEhZoMFaOPuA/pub?gid=600042262&single=true&output=csv";
+// Columns: name,set,number,rarity,language,artist,price,status,image,tiktok_url,stock   (stock 0 marks it sold out; status: available or sold; image: a file name from the images folder, or a full https link)
+const SHEET_CSV_URL="";
 const SAMPLE=[
 ["Pikachu","30th Celebration","01/30","AR","EN","Ken Sugimori",18,"available","","https://www.tiktok.com/"],
 ["Pikachu","30th Celebration","01/30","AR","JP","Ken Sugimori",25,"available","","https://www.tiktok.com/"],
@@ -87,7 +89,7 @@ const SAMPLE=[
 ["30th Celebration booster pack","30th Celebration","","Sealed","CN","",40,"available","","https://www.tiktok.com/"],
 ["Inferno X booster pack","M2 Inferno X","","Sealed","JP","",37,"available","","https://www.tiktok.com/"]
 ];
-const K=["name","set","number","rarity","language","artist","price","status","image","url"];
+const K=["name","set","number","rarity","language","artist","price","status","image","url","stock"];
 const LN={EN:"English",JP:"Japanese",CN:"Chinese"};
 let items=[],S={q:"",lang:"",set:"",artist:"",rar:new Set(),sold:true,sort:"name"};
 const $=id=>document.getElementById(id);
@@ -98,11 +100,11 @@ if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
 else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}
 else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;row.push(c);r.push(row);row=[];c=""}else c+=ch}
 if(c||row.length){row.push(c);r.push(row)}return r}
-const norm=a=>{const o={};K.forEach((k,i)=>o[k]=a[i]??"");o.price=parseFloat(o.price)||0;o.language=String(o.language).toUpperCase();o.status=String(o.status).toLowerCase();return o};
+const norm=a=>{const o={};K.forEach((k,i)=>o[k]=a[i]??"");o.price=parseFloat(o.price)||0;o.language=String(o.language).toUpperCase();o.status=String(o.status).toLowerCase();const n=parseInt(o.stock,10);o.stock=isNaN(n)?null:n;if(o.stock!==null&&o.stock<=0)o.status="sold";return o};
 async function load(){
  let rows=SAMPLE;
  if(SHEET_CSV_URL){try{const t=await (await fetch(SHEET_CSV_URL)).text();rows=csv(t).slice(1).filter(r=>r[0])}catch(e){console.error(e)}}
- items=rows.map(norm);setup();render()}
+ items=rows.map((r,i)=>norm(rows===SAMPLE?[...r.slice(0,10),[5,1,3,2,0,4,0,12,40,6][i]]:r));setup();render()}
 function opts(sel,label,vals){sel.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("")}
 function setup(){
  const langs=[...new Set(items.map(i=>i.language))].filter(Boolean);
@@ -136,13 +138,14 @@ function imgSrc(v){v=(v||"").trim();if(!v)return"";
  const m=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/);
  if(m)return"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w600";
  return safe(v)||"images/"+encodeURIComponent(v)}
+function stockTxt(i){if(i.status==="sold"||i.stock===null)return"";return i.stock<=3?`<div class="st low">Only ${i.stock} left</div>`:`<div class="st">${i.stock} in stock</div>`}
 function card(i){
  const sold=i.status==="sold",u=safe(i.url),img=imgSrc(i.image);
  return `<article class="card${sold?" sold":""}"><div class="art">${img?`<img src="${esc(img)}" alt="${esc(i.name)} ${esc(i.number)}" loading="lazy">`:""}<span>${esc(i.number||"Pack")}<small>${esc(i.set)}</small></span></div>
 <div class="body"><div class="nm">${esc(i.name)}</div>
 <div class="meta">${esc(i.artist||"Sealed product")}</div>
 <div class="badges"><span class="b">${esc(i.language)}</span>${i.rarity?`<span class="b">${esc(i.rarity)}</span>`:""}</div>
-<div class="pr">RM ${i.price.toFixed(2)}</div>
+${stockTxt(i)}<div class="pr">RM ${i.price.toFixed(2)}</div>
 <a class="buy${sold||!u?" off":""}" ${sold||!u?'aria-disabled="true"':`href="${esc(u)}" target="_blank" rel="noopener"`}>${sold?"Sold out":u?"Buy on TikTok Shop":"Listing coming soon"}</a></div></article>`}
 load();
 </script>
