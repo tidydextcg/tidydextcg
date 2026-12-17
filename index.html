@@ -76,7 +76,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mute);font
 <script>
 // Set SHEET_CSV_URL to your published Google Sheet CSV once the page is hosted (GitHub Pages, Cloudflare Pages, Netlify).
 // Columns: name,set,number,rarity,language,artist,price,status,image,tiktok_url,stock   (stock 0 marks it sold out; status: available or sold; image: a file name from the images folder, or a full https link)
-const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSpNyWI67eAN9f1hVlX9lVQDsQpBtqKzfEtcFbRjdOrEywlB3dofheEhZoMFaOPuA/pub?gid=600042262&single=true&output=csv";
+const SHEET_CSV_URL="";
 const SAMPLE=[
 ["Pikachu","30th Celebration","01/30","AR","EN","Ken Sugimori",18,"available","","https://www.tiktok.com/"],
 ["Pikachu","30th Celebration","01/30","AR","JP","Ken Sugimori",25,"available","","https://www.tiktok.com/"],
@@ -91,7 +91,7 @@ const SAMPLE=[
 ];
 const K=["name","set","number","rarity","language","artist","price","status","image","url","stock"];
 const LN={EN:"English",JP:"Japanese",CN:"Chinese"};
-let items=[],S={q:"",lang:"",set:"",artist:"",rar:new Set(),sold:true,sort:"name"};
+let items=[],S={q:"",lang:"EN",set:"",artist:"",rar:new Set(),sold:true,sort:"name"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https:\/\//i.test(u)?u:"";
@@ -107,7 +107,8 @@ async function load(){
  items=rows.map((r,i)=>norm(rows===SAMPLE?[...r.slice(0,10),[5,1,3,2,0,4,0,12,40,6][i]]:r));setup();render()}
 function opts(sel,label,vals){sel.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("")}
 function setup(){
- const langs=[...new Set(items.map(i=>i.language))].filter(Boolean);
+ const langs=[...new Set(items.map(i=>i.language))].filter(Boolean).sort((a,b)=>["EN","JP","CN"].indexOf(a)-["EN","JP","CN"].indexOf(b));
+ if(S.lang&&!langs.includes(S.lang))S.lang="";
  $("lang").innerHTML=[["","All"],...langs.map(l=>[l,LN[l]||l])].map(([v,l])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${v===S.lang}">${esc(l)}</button>`).join("");
  $("lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lang=b.dataset.v;S.set="";S.artist="";refresh()};
  $("q").oninput=e=>{S.q=e.target.value.toLowerCase();render()};
