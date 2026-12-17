@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TidyDex TCG – Pokémon singles and packs</title>
+<meta name="claude:search" content="Catalogue page for TidyDex TCG, a small Pokémon card store. Visitors search and filter singles and sealed packs by language, set, artist and rarity, then open the matching TikTok Shop listing to buy. Burgundy and cream look, similar to bulk card stock browsers.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f2ec;--surface:#fffdfb;--ink:#2a1a1e;--mute:#7a6a6e;--line:#e4d8d0;--burg:#6b1d2f;--burg2:#8a2a40;--onburg:#fff6f0;--soft:#f0e2dc;--sold:#b9a9a4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1b1215;--surface:#26191d;--ink:#f3e8e4;--mute:#b0a09b;--line:#3b2a2f;--burg:#c4506a;--burg2:#d8657f;--onburg:#1b1215;--soft:#33232a;--sold:#6d5b60}}
+:root[data-theme="dark"]{--bg:#1b1215;--surface:#26191d;--ink:#f3e8e4;--mute:#b0a09b;--line:#3b2a2f;--burg:#c4506a;--burg2:#d8657f;--onburg:#1b1215;--soft:#33232a;--sold:#6d5b60}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1100px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:50%;background:var(--burg);color:var(--onburg);display:grid;place-items:center;font:700 17px Fraunces,Georgia,serif;flex:none;box-shadow:inset 0 0 0 3px var(--burg),inset 0 0 0 4px var(--onburg)}
+h1{font:700 22px/1.1 Fraunces,Georgia,serif;margin:0;color:var(--burg)}
+.tag{font-size:13px;color:var(--mute)}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+.lead{font:600 28px/1.2 Fraunces,Georgia,serif;margin:6px 0 4px}
+.sub{color:var(--mute);margin:0 0 18px}
+.ctl{display:grid;gap:10px;margin-bottom:14px}
+input[type=search],select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{flex:1;padding:10px 8px;border:0;background:none;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--burg);color:var(--onburg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{padding:5px 11px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);font:500 13px Inter,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--soft);border-color:var(--burg);color:var(--burg)}
+label.tg{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
+.count{color:var(--mute);font-size:14px;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.card.sold{opacity:.6}
+.art{aspect-ratio:3/4;display:grid;place-items:center;text-align:center;padding:14px;background:linear-gradient(160deg,var(--soft),var(--bg));border-bottom:1px solid var(--line);font:600 34px Fraunces,Georgia,serif;color:var(--burg);position:relative}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.art small{display:block;font:500 12px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.body{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}
+.nm{font-weight:600;line-height:1.3}
+.meta{font-size:13px;color:var(--mute)}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.b{font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--burg);font-weight:600}
+.pr{font:700 18px Fraunces,Georgia,serif;margin-top:auto;padding-top:4px}
+.buy{display:block;text-align:center;padding:10px;border-radius:8px;background:var(--burg);color:var(--onburg);text-decoration:none;font-weight:600}
+.buy:hover{background:var(--burg2)}
+.buy.off{background:var(--sold);color:var(--bg);pointer-events:none}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--burg2);outline-offset:2px}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="logo" aria-hidden="true">TD</div><div><h1>TidyDex TCG</h1><div class="tag">Cleaning your collection, one card at a time!</div></div></div></header>
+<main>
+<p class="lead">Pick a card, then buy it on TikTok Shop</p>
+<p class="sub">Browse what’s in stock. Each button opens that item’s TikTok Shop listing, where you check out.</p>
+<div class="ctl">
+<input type="search" id="q" placeholder="Search by card name, set or artist" aria-label="Search">
+<div class="seg" id="lang" role="group" aria-label="Language"></div>
+<div class="row"><select id="set" aria-label="Set"></select><select id="artist" aria-label="Artist"></select><select id="sort" aria-label="Sort"><option value="name">Sort: name</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
+<div class="chips" id="rar" aria-label="Rarity"></div>
+<label class="tg"><input type="checkbox" id="sold"> Show sold out</label>
+</div>
+<div class="count" id="count" aria-live="polite"></div>
+<div class="grid" id="grid"></div>
+</main>
+<footer>Prices in RM. Stock is updated regularly, so a listing may sell out before you open it. Sample items shown here: replace them with your own sheet.</footer>
+<script>
+// Set SHEET_CSV_URL to your published Google Sheet CSV once the page is hosted (GitHub Pages, Cloudflare Pages, Netlify).
+// Columns: name,set,number,rarity,language,artist,price,status,image,tiktok_url   (status: available or sold; image: a file name from the images folder, or a full https link)
+const SHEET_CSV_URL="";
+const SAMPLE=[
+["Pikachu","30th Celebration","01/30","AR","EN","Ken Sugimori",18,"available","","https://www.tiktok.com/"],
+["Pikachu","30th Celebration","01/30","AR","JP","Ken Sugimori",25,"available","","https://www.tiktok.com/"],
+["Pikachu","30th Celebration","01/30","AR","CN","Ken Sugimori",15,"available","","https://www.tiktok.com/"],
+["Pikachu","30th Celebration","02/30","AR","EN","danciao",18,"available","","https://www.tiktok.com/"],
+["Pikachu","30th Celebration","02/30","AR","JP","danciao",25,"sold","","https://www.tiktok.com/"],
+["Pikachu","30th Celebration","03/30","AR","EN","satoma",18,"available","","https://www.tiktok.com/"],
+["Pikachu","30th Celebration","03/30","AR","CN","satoma",15,"sold","","https://www.tiktok.com/"],
+["30th Celebration booster pack","30th Celebration","","Sealed","JP","",60,"available","","https://www.tiktok.com/"],
+["30th Celebration booster pack","30th Celebration","","Sealed","CN","",40,"available","","https://www.tiktok.com/"],
+["Inferno X booster pack","M2 Inferno X","","Sealed","JP","",37,"available","","https://www.tiktok.com/"]
+];
+const K=["name","set","number","rarity","language","artist","price","status","image","url"];
+const LN={EN:"English",JP:"Japanese",CN:"Chinese"};
+let items=[],S={q:"",lang:"",set:"",artist:"",rar:new Set(),sold:false,sort:"name"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//i.test(u)?u:"";
+function csv(t){const r=[];let row=[],c="",q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+if(q){if(ch=='"'){if(t[i+1]=='"'){c+='"';i++}else q=false}else c+=ch}
+else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}
+else if(ch=="\n"||ch=="\r"){if(ch=="\r"&&t[i+1]=="\n")i++;row.push(c);r.push(row);row=[];c=""}else c+=ch}
+if(c||row.length){row.push(c);r.push(row)}return r}
+const norm=a=>{const o={};K.forEach((k,i)=>o[k]=a[i]??"");o.price=parseFloat(o.price)||0;o.language=String(o.language).toUpperCase();o.status=String(o.status).toLowerCase();return o};
+async function load(){
+ let rows=SAMPLE;
+ if(SHEET_CSV_URL){try{const t=await (await fetch(SHEET_CSV_URL)).text();rows=csv(t).slice(1).filter(r=>r[0])}catch(e){console.error(e)}}
+ items=rows.map(norm);setup();render()}
+function opts(sel,label,vals){sel.innerHTML=`<option value="">${label}</option>`+vals.map(v=>`<option>${esc(v)}</option>`).join("")}
+function setup(){
+ const langs=[...new Set(items.map(i=>i.language))].filter(Boolean);
+ $("lang").innerHTML=[["","All"],...langs.map(l=>[l,LN[l]||l])].map(([v,l])=>`<button type="button" data-v="${esc(v)}" aria-pressed="${v===S.lang}">${esc(l)}</button>`).join("");
+ $("lang").onclick=e=>{const b=e.target.closest("button");if(!b)return;S.lang=b.dataset.v;S.set="";S.artist="";refresh()};
+ $("q").oninput=e=>{S.q=e.target.value.toLowerCase();render()};
+ $("set").onchange=e=>{S.set=e.target.value;render()};
+ $("artist").onchange=e=>{S.artist=e.target.value;render()};
+ $("sort").onchange=e=>{S.sort=e.target.value;render()};
+ $("sold").onchange=e=>{S.sold=e.target.checked;render()};
+ $("rar").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=b.dataset.v;S.rar.has(v)?S.rar.delete(v):S.rar.add(v);render()};
+ refresh()}
+function refresh(){
+ const pool=items.filter(i=>!S.lang||i.language===S.lang);
+ opts($("set"),"All sets",[...new Set(pool.map(i=>i.set))].filter(Boolean).sort());
+ opts($("artist"),"All artists",[...new Set(pool.map(i=>i.artist))].filter(Boolean).sort());
+ $("set").value=S.set;$("artist").value=S.artist;
+ [...$("lang").children].forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.lang));
+ const rs=[...new Set(pool.map(i=>i.rarity))].filter(Boolean).sort();
+ S.rar=new Set([...S.rar].filter(r=>rs.includes(r)));
+ $("rar").innerHTML=rs.map(r=>`<button type="button" class="chip" data-v="${esc(r)}"></button>`).join("");
+ [...$("rar").children].forEach(b=>b.textContent=b.dataset.v);
+ render()}
+function render(){
+ [...$("rar").children].forEach(b=>b.setAttribute("aria-pressed",S.rar.has(b.dataset.v)));
+ let l=items.filter(i=>(!S.lang||i.language===S.lang)&&(!S.set||i.set===S.set)&&(!S.artist||i.artist===S.artist)&&(!S.rar.size||S.rar.has(i.rarity))&&(S.sold||i.status!=="sold")&&(!S.q||(i.name+" "+i.set+" "+i.artist+" "+i.number).toLowerCase().includes(S.q)));
+ l.sort((a,b)=>S.sort==="lo"?a.price-b.price:S.sort==="hi"?b.price-a.price:a.name.localeCompare(b.name)||a.number.localeCompare(b.number));
+ $("count").textContent=l.length+(l.length===1?" item":" items");
+ $("grid").innerHTML=l.length?l.map(card).join(""):'<div class="empty">No items match. Try clearing a filter.</div>'}
+function imgSrc(v){v=(v||"").trim();if(!v)return"";
+ const m=v.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=|thumbnail\?id=)([\w-]+)/);
+ if(m)return"https://drive.google.com/thumbnail?id="+m[1]+"&sz=w600";
+ return safe(v)||"images/"+encodeURIComponent(v)}
+function card(i){
+ const sold=i.status==="sold",u=safe(i.url),img=imgSrc(i.image);
+ return `<article class="card${sold?" sold":""}"><div class="art">${img?`<img src="${esc(img)}" alt="${esc(i.name)} ${esc(i.number)}" loading="lazy">`:""}<span>${esc(i.number||"Pack")}<small>${esc(i.set)}</small></span></div>
+<div class="body"><div class="nm">${esc(i.name)}</div>
+<div class="meta">${esc(i.artist||"Sealed product")}</div>
+<div class="badges"><span class="b">${esc(i.language)}</span>${i.rarity?`<span class="b">${esc(i.rarity)}</span>`:""}</div>
+<div class="pr">RM ${i.price.toFixed(2)}</div>
+<a class="buy${sold||!u?" off":""}" ${sold||!u?'aria-disabled="true"':`href="${esc(u)}" target="_blank" rel="noopener"`}>${sold?"Sold out":u?"Buy on TikTok Shop":"Listing coming soon"}</a></div></article>`}
+load();
+</script>
+</body>
+</html>
