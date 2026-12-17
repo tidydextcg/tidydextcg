@@ -65,7 +65,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mute);font
 <div class="seg" id="lang" role="group" aria-label="Language"></div>
 <div class="row"><select id="set" aria-label="Set"></select><select id="artist" aria-label="Artist"></select><select id="sort" aria-label="Sort"><option value="name">Sort: name</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select></div>
 <div class="chips" id="rar" aria-label="Rarity"></div>
-<label class="tg"><input type="checkbox" id="sold"> Show sold out</label>
+<label class="tg"><input type="checkbox" id="sold" checked> Show sold out</label>
 </div>
 <div class="count" id="count" aria-live="polite"></div>
 <div class="grid" id="grid"></div>
@@ -74,7 +74,7 @@ footer{max-width:1100px;margin:0 auto;padding:0 16px 30px;color:var(--mute);font
 <script>
 // Set SHEET_CSV_URL to your published Google Sheet CSV once the page is hosted (GitHub Pages, Cloudflare Pages, Netlify).
 // Columns: name,set,number,rarity,language,artist,price,status,image,tiktok_url   (status: available or sold; image: a file name from the images folder, or a full https link)
-const SHEET_CSV_URL="https://docs.google.com/spreadsheets/d/e/2PACX-1vSpNyWI67eAN9f1hVlX9lVQDsQpBtqKzfEtcFbRjdOrEywlB3dofheEhZoMFaOPuA/pub?gid=600042262&single=true&output=csv";
+const SHEET_CSV_URL="";
 const SAMPLE=[
 ["Pikachu","30th Celebration","01/30","AR","EN","Ken Sugimori",18,"available","","https://www.tiktok.com/"],
 ["Pikachu","30th Celebration","01/30","AR","JP","Ken Sugimori",25,"available","","https://www.tiktok.com/"],
@@ -89,7 +89,7 @@ const SAMPLE=[
 ];
 const K=["name","set","number","rarity","language","artist","price","status","image","url"];
 const LN={EN:"English",JP:"Japanese",CN:"Chinese"};
-let items=[],S={q:"",lang:"",set:"",artist:"",rar:new Set(),sold:false,sort:"name"};
+let items=[],S={q:"",lang:"",set:"",artist:"",rar:new Set(),sold:true,sort:"name"};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safe=u=>/^https:\/\//i.test(u)?u:"";
@@ -129,7 +129,7 @@ function refresh(){
 function render(){
  [...$("rar").children].forEach(b=>b.setAttribute("aria-pressed",S.rar.has(b.dataset.v)));
  let l=items.filter(i=>(!S.lang||i.language===S.lang)&&(!S.set||i.set===S.set)&&(!S.artist||i.artist===S.artist)&&(!S.rar.size||S.rar.has(i.rarity))&&(S.sold||i.status!=="sold")&&(!S.q||(i.name+" "+i.set+" "+i.artist+" "+i.number).toLowerCase().includes(S.q)));
- l.sort((a,b)=>S.sort==="lo"?a.price-b.price:S.sort==="hi"?b.price-a.price:a.name.localeCompare(b.name)||a.number.localeCompare(b.number));
+ l.sort((a,b)=>((a.status==="sold")-(b.status==="sold"))||(S.sort==="lo"?a.price-b.price:S.sort==="hi"?b.price-a.price:a.name.localeCompare(b.name)||a.number.localeCompare(b.number)));
  $("count").textContent=l.length+(l.length===1?" item":" items");
  $("grid").innerHTML=l.length?l.map(card).join(""):'<div class="empty">No items match. Try clearing a filter.</div>'}
 function imgSrc(v){v=(v||"").trim();if(!v)return"";
